@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Motion Lab — учебный сайт</title>
+<!-- Место для кода Яндекс Метрики -->
+<style>
+:root{color-scheme:light;--ink:#172a23;--green:#176448;--paper:#f5f5ee;--line:#d5ddd3}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,sans-serif}main,header,footer{max-width:1000px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{font-size:24px}nav a{color:var(--ink);margin-left:16px}section{padding:36px 0;scroll-margin-top:16px}.hero{padding:60px 0}h1{font-size:clamp(40px,7vw,76px);line-height:1.05;letter-spacing:-.05em;margin:12px 0 20px}h2{font-size:32px;line-height:1.2}p{max-width:650px}.tag{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:700}.button,button{display:inline-block;background:var(--green);color:white;border:0;border-radius:10px;padding:14px 22px;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.item,form{background:white;border:1px solid var(--line);border-radius:16px;padding:24px}.item h3{margin-top:0}.price{font-weight:700}label{display:block;margin-bottom:8px}select{width:100%;max-width:360px;padding:12px;font:inherit;border:1px solid var(--line);border-radius:8px;margin:0 0 16px;display:block}footer{border-top:1px solid var(--line);color:#526259;font-size:14px}.notice{font-size:14px;color:#526259}#result{font-weight:700;color:var(--green)}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #b48130;outline-offset:3px}
+</style>
+</head><body>
+<header><b>MOTION LAB</b><nav aria-label="Навигация"><a href="#programs">Программы</a><a href="#trial">Пробная заявка</a></nav></header>
+<main><section class="hero"><div class="tag">Учебный проект · фитнес</div><h1>Движение.<br>В твоём ритме.</h1><p>Демонстрационная студия домашних тренировок. Выбери программу и попробуй оставить тестовую заявку.</p><a id="hero-cta" class="button" href="#programs">Посмотреть программы</a></section>
+<section id="programs"><div class="tag">01 / Программы</div><h2>Выбери свой формат</h2><div class="cards"><article class="item"><h3>Старт</h3><p>Тренировки для начинающих.</p><p class="price">990 ₽ / месяц</p><button type="button" class="choose" data-program="Старт">Выбрать «Старт»</button></article><article class="item"><h3>Сила</h3><p>Домашние силовые тренировки.</p><p class="price">1490 ₽ / месяц</p><button type="button" class="choose" data-program="Сила">Выбрать «Сила»</button></article></div></section>
+<section id="trial"><div class="tag">02 / Конверсия</div><h2>Тестовая заявка</h2><form id="trial-form"><label for="program">Программа</label><select id="program" name="program"><option>Старт</option><option>Сила</option></select><button id="submit-trial" type="submit">Отправить тестовую заявку</button><p class="notice">Это симуляция. Реальных услуг, оплаты и сбора контактных данных нет.</p><p id="result" role="status" aria-live="polite"></p></form></section></main>
+<footer>Motion Lab — вымышленный учебный проект для практики веб-аналитики. Счётчик пока не подключён.</footer>
+<script>
+const program=document.querySelector('#program');
+document.querySelectorAll('.choose').forEach(button=>button.addEventListener('click',()=>{program.value=button.dataset.program;document.querySelector('#trial').scrollIntoView({behavior:'smooth'});}));
+document.querySelector('#trial-form').addEventListener('submit',event=>{event.preventDefault();document.querySelector('#result').textContent='Тестовая заявка принята: '+program.value+'. Данные никуда не отправлены.';});
+</script></body></html>
