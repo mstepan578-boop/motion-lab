@@ -31,5 +31,9 @@
 <script>
 const program=document.querySelector('#program');
 document.querySelectorAll('.choose').forEach(button=>button.addEventListener('click',()=>{program.value=button.dataset.program;document.querySelector('#trial').scrollIntoView({behavior:'smooth'});}));
-document.querySelector('#trial-form').addEventListener('submit',event=>{event.preventDefault();document.querySelector('#result').textContent='Тестовая заявка принята: '+program.value+'. Данные никуда не отправлены.';});
+document.querySelector('#trial-form').addEventListener('submit', event => {
+    event.preventDefault();
+    document.querySelector('#result').textContent = 'Тестовая заявка принята: ' + program.value + '. Данные никуда не отправлены.';
+    ym(115143272, 'reachGoal', 'trial_success');
+});
 </script></body></html>
